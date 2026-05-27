@@ -125,8 +125,13 @@ void UpdatePlayer(Player *player, Platform *platforms, int platformsLength, floa
             ResolveCollision(player, platformRect, corners, collidedCorners);
             break;
         }
-    }
+    } 
 
+    printf("Bottom Left: %b, ", collidedCorners[BOTTOM_LEFT]);
+    printf("Bottom Right: %b, ", collidedCorners[BOTTOM_RIGHT]);
+    printf("Top Left: %b, ", collidedCorners[TOP_LEFT]);
+    printf("Top Right: %b\n", collidedCorners[TOP_RIGHT]);
+    
     if (collidedCorners[BOTTOM_LEFT] || collidedCorners[BOTTOM_RIGHT]) isGrounded = true;
 
     if (isGrounded) {
